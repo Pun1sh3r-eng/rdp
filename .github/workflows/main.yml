@@ -35,7 +35,7 @@ jobs:
       - name: Show Tailscale IP and Keep Alive
         shell: powershell
         run: |
-          $ip = & "$env:ProgramFiles\Tailscale\[Link]" ip -4
+          $ip = & "$env:ProgramFiles\Tailscale\tailscale.exe" ip -4
           Write-Host "=========================================="
           Write-Host "Tailscale RDP IP: $ip"
           Write-Host "=========================================="
