@@ -18,8 +18,8 @@ jobs:
       - name: Create RDP User
         shell: powershell
         env:
-          RDP_USER: ${{ secrets.RDP_USERNAME }}
-          RDP_PASS: ${{ secrets.RDP_PASSWORD }}
+          RDP_USER: ${{ secrets.WIN_USER }}
+          RDP_PASS: ${{ secrets.WIN_PASS }}
         run: |
           $securePass = ConvertTo-SecureString $env:RDP_PASS -AsPlainText -Force
           New-LocalUser -Name $env:RDP_USER -Password $securePass -AccountNeverExpires -ErrorAction SilentlyContinue
